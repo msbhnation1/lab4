@@ -33,31 +33,46 @@
 # fi
 
 
-#!/bin/bash
+# #!/bin/bash
 
-if [[ "$1" == "--date" || "$1" == "-d" ]]; then
+# if [[ "$1" == "--date" || "$1" == "-d" ]]; then
 
-    date
+#     date
 
-elif [[ "$1" == "--logs" || "$1" == "-l" ]]; then
+# elif [[ "$1" == "--logs" || "$1" == "-l" ]]; then
 
-    count=${2:-100}
+#     count=${2:-100}
 
-    for (( i=1; i<=count; i++ )); do
+#     for (( i=1; i<=count; i++ )); do
 
-        echo -e "Nazwa pliku: log${i}.txt\nNazwa skryptu: $0\nData: $(date)" > "log${i}.txt"
+#         echo -e "Nazwa pliku: log${i}.txt\nNazwa skryptu: $0\nData: $(date)" > "log${i}.txt"
 
-    done
+#     done
 
-elif [[ "$1" == "--help" || "$1" == "-h" ]]; then
+# elif [[ "$1" == "--help" || "$1" == "-h" ]]; then
 
-    echo "Dostępne opcje:"
+#     echo "Dostępne opcje:"
 
-    echo "  --date, -d     Wyswietla dzisiejsza date"
+#     echo "  --date, -d     Wyswietla dzisiejsza date"
 
-    echo "  --logs, -l [x] Tworzy x plikow log (domyslnie 100)"
+#     echo "  --logs, -l [x] Tworzy x plikow log (domyslnie 100)"
 
-    echo "  --help, -h     Wyswietla ta pomoc"
+#     echo "  --help, -h     Wyswietla ta pomoc"
 
-fi
+# fi
  
+
+#!/bin/bash
+if [[ "$1" == "--date" || "$1" == "-d" ]]; then
+   date
+elif [[ "$1" == "--logs" || "$1" == "-l" ]]; then
+   count=${2:-100}
+   for (( i=1; i<=count; i++ )); do
+       echo -e "Nazwa pliku: log${i}.txt\nNazwa skryptu: $0\nData: $(date)" > "log${i}.txt"
+   done
+elif [[ "$1" == "--help" || "$1" == "-h" ]]; then
+   echo "Dostępne opcje (Zaktualizowane!):"
+   echo "  --date, -d     Wyswietla dzisiejsza date"
+   echo "  --logs, -l [x] Tworzy x plikow log (domyslnie 100)"
+   echo "  --help, -h     Wyswietla ta pomoc"
+fi
